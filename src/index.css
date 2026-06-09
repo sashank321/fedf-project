@@ -1,0 +1,425 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   APPLE DESIGN SYSTEM — Personal Finance Intelligence Platform
+   ============================================ */
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* Light mode overrides */
+  body.light-mode {
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+  }
+
+  /* Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  body.light-mode ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12);
+  }
+
+  body.light-mode ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+
+@layer components {
+  /* ---- Apple Glass Card System ---- */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    transform: scale(1.01);
+  }
+
+  .light-mode .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  }
+
+  .light-mode .glass-card:hover {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    transform: scale(1.01);
+  }
+
+  /* ---- Glass Navbar ---- */
+  .glass-nav {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .light-mode .glass-nav {
+    background: rgba(245, 245, 247, 0.85);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  /* ---- Glass Modal ---- */
+  .glass-modal {
+    background: rgba(20, 20, 20, 0.9);
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  .light-mode .glass-modal {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+  }
+
+  /* ---- Glass Input ---- */
+  .glass-input {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 14px 18px;
+    color: #ffffff;
+    font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    outline: none;
+    width: 100%;
+  }
+
+  .glass-input:focus {
+    border-color: rgba(10, 132, 255, 0.5);
+    box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-input::placeholder {
+    color: #71717A;
+  }
+
+  .light-mode .glass-input {
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: #1d1d1f;
+  }
+
+  .light-mode .glass-input:focus {
+    border-color: rgba(10, 132, 255, 0.5);
+    background: rgba(0, 0, 0, 0.01);
+  }
+
+  .light-mode .glass-input::placeholder {
+    color: #86868b;
+  }
+
+  /* ---- Premium Button System ---- */
+  .btn-primary {
+    background: #ffffff;
+    color: #000000;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-primary:hover {
+    background: #e5e5ea;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .light-mode .btn-primary {
+    background: #1d1d1f;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .light-mode .btn-primary:hover {
+    background: #333336;
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .light-mode .btn-secondary {
+    background: rgba(0, 0, 0, 0.05);
+    color: #1d1d1f;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .light-mode .btn-secondary:hover {
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: #A1A1AA;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+  }
+
+  .light-mode .btn-ghost {
+    color: #86868b;
+  }
+
+  .light-mode .btn-ghost:hover {
+    background: rgba(0, 0, 0, 0.04);
+    color: #1d1d1f;
+  }
+
+  .btn-danger {
+    background: #FF453A;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .btn-danger:hover {
+    background: #ff6961;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(255, 69, 58, 0.2);
+  }
+
+  .btn-danger:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* ---- Select styling ---- */
+  .glass-select {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 14px 18px;
+    color: #ffffff;
+    font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    outline: none;
+    width: 100%;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.4)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+  }
+
+  .glass-select option {
+    background: #121212;
+    color: #ffffff;
+  }
+
+  .glass-select:focus {
+    border-color: rgba(10, 132, 255, 0.5);
+    box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.15);
+  }
+
+  .light-mode .glass-select {
+    background-color: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: #1d1d1f;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(0,0,0,0.5)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  }
+
+  .light-mode .glass-select option {
+    background: #ffffff;
+    color: #1d1d1f;
+  }
+
+  /* ---- Badge System ---- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ---- Progress Bar ---- */
+  .progress-bar {
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 1s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .light-mode .progress-bar {
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  /* ---- Skeleton Loader ---- */
+  .skeleton {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.02) 25%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.02) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2.5s linear infinite;
+    border-radius: 16px;
+  }
+
+  .light-mode .skeleton {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.03) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.03) 75%);
+    background-size: 200% 100%;
+  }
+
+  /* ---- Recharts overrides ---- */
+  .recharts-cartesian-axis-tick-value {
+    fill: #71717A !important;
+    font-size: 11px !important;
+    font-family: 'Inter', sans-serif !important;
+  }
+
+  .light-mode .recharts-cartesian-axis-tick-value {
+    fill: #86868b !important;
+  }
+
+  .recharts-tooltip-wrapper {
+    outline: none !important;
+  }
+
+  /* ---- Text helper overrides ---- */
+  .text-secondary-custom {
+    color: #A1A1AA;
+  }
+  .text-muted-custom {
+    color: #71717A;
+  }
+
+  .light-mode .text-secondary-custom {
+    color: #515154;
+  }
+  .light-mode .text-muted-custom {
+    color: #86868b;
+  }
+
+  .light-mode .text-white {
+    color: #1d1d1f;
+  }
+
+  .light-mode .text-neutral-400 {
+    color: #515154;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #0A84FF, #BF5AF2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Background Orb Styles — Restrained, low opacity, elegant */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  .orb-blue {
+    background: radial-gradient(circle, rgba(10, 132, 255, 0.25), transparent 70%);
+  }
+
+  .orb-purple {
+    background: radial-gradient(circle, rgba(191, 90, 242, 0.18), transparent 70%);
+  }
+
+  .orb-gray {
+    background: radial-gradient(circle, rgba(113, 113, 122, 0.2), transparent 70%);
+  }
+
+  .light-mode .orb {
+    opacity: 0.06;
+    filter: blur(100px);
+  }
+}
